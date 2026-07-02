@@ -3,7 +3,7 @@
   <section class="my-5">
     <h3 class="my-5">Edit Listing</h3>
     <form
-      action="http://localhost:8080/listings/<%=listing._id%>?_method=PUT"
+      action="/listings/<%=listing._id%>?_method=PUT"
       method="POST"
       class="needs-validation"
       novalidate
@@ -39,12 +39,7 @@
 
       <div class="my-3">
         <label for="image" class="form-label">Upload New Image</label>
-        <input
-          type="file"
-          name="image"
-          id="image"
-          class="form-control"
-        />
+        <input type="file" name="image" id="image" class="form-control" />
       </div>
 
       <div class="row">

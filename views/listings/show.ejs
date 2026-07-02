@@ -76,7 +76,7 @@ const title = <%- JSON.stringify(listing.title) %>;
     <div class="configure-links row my-5">
       <div class="col-2">
         <form
-          action="http://localhost:8080/listings/<%=listing._id%>/edit"
+          action="/listings/<%=listing._id%>/edit"
           method="GET"
         >
           <button class="btn btn-dark w-75" style="font-size: larger">
@@ -89,7 +89,7 @@ const title = <%- JSON.stringify(listing.title) %>;
 
       <div class="col-2">
         <form
-          action="http://localhost:8080/listings/<%=listing._id%>?_method=DELETE"
+          action="/listings/<%=listing._id%>?_method=DELETE"
           method="POST"
         >
           <button class="btn btn-dark w-75" style="font-size: larger">
@@ -108,7 +108,7 @@ const title = <%- JSON.stringify(listing.title) %>;
     <div class="review-form my-5">
       <h4 style="font-size: 2rem">Write a Review</h4>
       <form
-        action="http://localhost:8080/listings/<%=listing._id%>/reviews"
+        action="/listings/<%=listing._id%>/reviews"
         method="POST"
         class="needs-validation"
         novalidate
@@ -172,7 +172,7 @@ const title = <%- JSON.stringify(listing.title) %>;
             </p>
             <a href="#" class="btn btn-warning"><i class="bi bi-star-fill mx-2"></i><span style="font-weight: bold;"><%=review.rating%></span></a>
             <div class="delete-review position-absolute" style="top: 0.25rem; right: 0.25rem;">
-              <form action="http://localhost:8080/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST">
+              <form action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST">
                 <button class="btn btn-dark "><i class="bi bi-x-lg"></i></button>
               </form> 
           
