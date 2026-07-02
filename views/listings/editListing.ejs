@@ -1,0 +1,100 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+<body>
+  <section class="my-5">
+    <h3 class="my-5">Edit Listing</h3>
+    <form
+      action="http://localhost:8080/listings/<%=listing._id%>?_method=PUT"
+      method="POST"
+      class="needs-validation"
+      novalidate
+      enctype="multipart/form-data"
+    >
+      <div class="my-3">
+        <label for="title" class="form-label">Title : </label>
+        <input
+          type="text"
+          placeholder="enter the title"
+          name="title"
+          value="<%=listing.title%>"
+          id="title"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter a Title.</div>
+      </div>
+      <div class="my-3">
+        <label for="description" class="form-label">Description : </label>
+        <textarea
+          name="description"
+          id="description"
+          rows="5"
+          cols="15"
+          value="<%=listing.description%>"
+          placeholder="<%=listing.description%>"
+          class="form-control"
+        ></textarea>
+        <div class="valid-feedback">Looks good!</div>
+      </div>
+
+      <div class="my-3">
+        <label for="image" class="form-label">Upload New Image</label>
+        <input
+          type="file"
+          name="image"
+          id="image"
+          class="form-control"
+        />
+      </div>
+
+      <div class="row">
+        <div class="my-3 col">
+          <label for="price" class="form-label">Price : </label>
+          <input
+            type="text"
+            placeholder="enter the price"
+            name="price"
+            value="<%=listing.price%>"
+            id="price"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid price.</div>
+        </div>
+
+        <div class="my-3 colc">
+          <label for="location" class="form-label">Location : </label>
+          <input
+            type="text"
+            placeholder="enter the location"
+            name="location"
+            value="<%=listing.location%>"
+            id="location"
+            class="form-control"
+            required
+          />
+          <div class="valid-feedback">Looks good!</div>
+          <div class="invalid-feedback">Please enter a valid location.</div>
+        </div>
+      </div>
+
+      <div class="my-3">
+        <label for="country" class="form-label">Country : </label>
+        <input
+          type="text"
+          placeholder="enter the country"
+          name="country"
+          value="<%=listing.country%>"
+          id="country"
+          class="form-control"
+          required
+        />
+        <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter a valid country.</div>
+      </div>
+
+      <div class="my-5"><button class="btn btn-dark">Submit</button></div>
+    </form>
+  </section>
+</body>

@@ -1,0 +1,194 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+<style>
+#map {
+    height: 400px;
+    width: 100%;
+    border-radius: 10px;
+}
+</style>
+
+  <!-- <div>
+    <p><%=listing.title%></p>
+    <p><%=listing.description%></p>
+    <p><%=listing.image%></p>
+    <img
+      src="<%=listing.image%>"
+      alt="listing image"
+      height="100px"
+      width="100px"
+    />
+    <p>₹ <%=listing.price.toLocaleString("en-IN")%></p>
+    <p><%=listing.location%></p>
+    <p><%=listing.country%></p>
+  </div>
+
+  <form
+    action="http://localhost:8080/listings/69691aca4dc31b04d73914b6/edit"
+    method="GET"
+  >
+    <button>Edit</button>
+  </form>
+
+  <form
+    action="http://localhost:8080/listings/69691aca4dc31b04d73914b6?_method=DELETE"
+    method="POST"
+  >
+    <button>Delete</button>
+  </form> -->
+  <script>
+    const api_key = "<%= process.env.GEOAPIFY_API_KEY%>"
+    const coordinates = <%- JSON.stringify(listing.geometry.coordinates) %>;
+const title = <%- JSON.stringify(listing.title) %>;
+  </script>
+  <section class="my-5 container">
+    <div class="user-info">
+      <p><%=listing.geometry.coordinates%></p>
+      <p><%= listing.owner.username %></p>
+      <!-- <p><%= listing.owner.email %></p>
+      <p><%= listing.owner.unhashedPass %></p> -->
+    </div>
+    <h2 class="my-4" style="font-size: 1.8rem; font-weight: bold">
+      <%=listing.title%>
+    </h2>
+    <div class="card" style="width: 90%; border: none">
+      <img
+        src="<%=listing.image.path%>"
+        class="card-img-top rounded-4"
+        style="height: 30rem"
+        alt="..."
+      />
+      <div class="card-body p-0 mt-4">
+        <p
+          class="card-text my-0 py-0"
+          style="font-size: 1.5rem; font-weight: bold"
+        >
+          <span>Room in <%=listing.country%>,</span>
+          <span><%=listing.location%></span>
+        </p>
+        <p class="card-text my-0 py-0"><%=listing.description%></p>
+        <p class="card-text my-2" style="font-size: 0.9rem">
+          <span style="font-weight: bold">₹ <%=listing.price%> </span>
+          <span>night</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="configure-links row my-5">
+      <div class="col-2">
+        <form
+          action="http://localhost:8080/listings/<%=listing._id%>/edit"
+          method="GET"
+        >
+          <button class="btn btn-dark w-75" style="font-size: larger">
+            Edit
+          </button>
+        </form>
+      </div>
+
+      <!-- <div class="col-1"></div> -->
+
+      <div class="col-2">
+        <form
+          action="http://localhost:8080/listings/<%=listing._id%>?_method=DELETE"
+          method="POST"
+        >
+          <button class="btn btn-dark w-75" style="font-size: larger">
+            Delete
+          </button>
+        </form>
+      </div>
+
+      <div class="col-8"></div>
+    </div>
+
+    <div class="row">
+      <div class="col border"></div>
+    </div>
+
+    <div class="review-form my-5">
+      <h4 style="font-size: 2rem">Write a Review</h4>
+      <form
+        action="http://localhost:8080/listings/<%=listing._id%>/reviews"
+        method="POST"
+        class="needs-validation"
+        novalidate
+      >
+        <div class="mt-4 mb-4">
+          <label
+            for="comment"
+            class="form-label"
+            style="font-size: large; font-weight: bold"
+            >Comment :
+          </label>
+          <textarea
+            name="comment"
+            id="comment"
+            rows="10"
+            class="form-control"
+            required
+          ></textarea>
+          <div class="valid-feedback">Looks good!</div>
+        <div class="invalid-feedback">Please enter a title.</div>
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="rating"
+            class="form-label"
+            style="font-size: large; font-weight: bold"
+            >Rating :
+          </label>
+
+          <div class="star-rating animated-stars mx-3">
+            <input type="radio" id="star5" name="rating" value="5" checked/>
+            <label for="star5" class="bi bi-star-fill"></label>
+            <input type="radio" id="star4" name="rating" value="4" />
+            <label for="star4" class="bi bi-star-fill"></label>
+            <input type="radio" id="star3" name="rating" value="3" />
+            <label for="star3" class="bi bi-star-fill"></label>
+            <input type="radio" id="star2" name="rating" value="2" />
+            <label for="star2" class="bi bi-star-fill"></label>
+            <input type="radio" id="star1" name="rating" value="1" />
+            <label for="star1" class="bi bi-star-fill"></label>
+          </div>
+          
+        </div>
+
+        <button class="btn btn-dark">Submit</button>
+      </form>
+    </div>
+    <div class="row">
+      <div class="col border"></div>
+    </div>
+
+    <div class="user-reviews-section d-flex flex-wrap position-relative my-3">
+      <%for(let review of listing.reviews){%>
+        <div class="my-3 mx-2">
+        <div class="card" style="width: 18rem; ">
+          <div class="card-body">
+            <h5 class="card-title"><%=review.author.username%></h5>
+            <p class="card-text text-truncate">
+              <%=review.comment%>
+            </p>
+            <a href="#" class="btn btn-warning"><i class="bi bi-star-fill mx-2"></i><span style="font-weight: bold;"><%=review.rating%></span></a>
+            <div class="delete-review position-absolute" style="top: 0.25rem; right: 0.25rem;">
+              <form action="http://localhost:8080/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE" method="POST">
+                <button class="btn btn-dark "><i class="bi bi-x-lg"></i></button>
+              </form> 
+          
+        </div>
+          </div>
+          
+        </div>
+        
+      </div>
+      <%}%>
+    </div>
+
+    <div id="map"></div>
+  </section>
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="/javascript/map.js"></script>
+
+
+

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airbnb | Holiday rentals, cabins, beach houses & more</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link rel="icon" href="/images/7bkn2MV652JLUJYl05zd0gF13g.avif" />
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  </head>
+  <body class="d-flex flex-column justify-content-between">
+    <%- include("../includes/navbar.ejs") %> <%-
+    include("../includes/createListingBtn.ejs") %>
+
+    <div class="container">
+      <%- include("../includes/successFlash.ejs") %> <%-
+      include("../includes/errorFlash.ejs") %> <%- body -%>
+    </div>
+
+    <%- include("../includes/footer.ejs") %>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/javascript/script.js"></script>
+    <script src="/javascript/formValidate.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+body {
+  overflow-x: hidden;
+}
+
+.underline-active::after {
+  content: "";
+  position: absolute;
+  height: 0.25rem;
+  width: 100%;
+  background: black;
+  bottom: 0;
+  left: 0;
+}
+
+.text-active {
+  font-weight: bold;
+}
+
+.btn-hover:hover {
+  background-color: rgba(0, 0, 0, 0.045);
+}
+
+.search-btn-hover:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+}
+
+.btn-hover.rounded-circle:hover {
+  background-color: rgba(0, 0, 0, 0.09);
+  color: #222222;
+}
+
+.btn-hover.rounded-circle {
+  background-color: rgba(0, 0, 0, 0.045);
+  color: #222222;
+}
+
+.btn.btn-hover {
+  margin-left: 0.5rem;
+}
+
+.nav-down {
+  transition: all 0.5s ease-in;
+}
+
+.footer-links li {
+  margin: 0.8rem 0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.copyright-section span {
+  margin: 0 0.2rem;
+  font-size: 0.9rem;
+}
+
+.social-footer span {
+  margin: 0 0.8rem;
+  font-size: 0.9rem;
+  text-shadow: black 0.5px 0.5px;
+}
+
+.brands-icon:hover {
+  background: rgba(0, 0, 0, 0.15);
+
+  border-radius: 50%;
+}
+
+.copyright-links:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.listing-card:hover {
+  cursor: pointer;
+}
+
+.star-rating {
+  direction: rtl;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.star-rating input {
+  display: none;
+}
+
+.star-rating label {
+  color: #ddd;
+  font-size: 24px;
+  padding: 0 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.star-rating label:hover,
+.star-rating label:hover ~ label,
+.star-rating input:checked ~ label {
+  color: #ffc107;
+}

@@ -1,0 +1,76 @@
+<% layout("/layouts/boilerplate.ejs") -%>
+
+<body>
+  <section class="signup-form my-3 row">
+    <h5 class="col-10 offset-1" style="text-decoration: underline">Signup</h5>
+    <form
+      action="/signup"
+      method="post"
+      novalidate
+      class="needs-validation col-10 offset-1 border-bottom mb-3 pb-3"
+    >
+      <div class="mb-3">
+        <label class="form-label" style="font-size: large">Username</label>
+        <input type="text" name="username" class="form-control" required />
+        <div class="form-text" style="font-size: small">
+          Keep your Username Unique!
+        </div>
+      </div>
+      <div class="mb-3">
+        <label
+          for="exampleInputEmail1"
+          class="form-label"
+          style="font-size: large"
+          >Email address</label
+        >
+        <input
+          type="email"
+          name="email"
+          class="form-control"
+          id="exampleInputEmail1"
+          aria-describedby="emailHelp"
+          required
+        />
+        <div
+          id="emailHelp"
+          class="form-text text-muted"
+          style="font-size: small"
+        >
+          We'll never share your email with anyone else.
+        </div>
+      </div>
+      <div class="mb-3">
+        <label
+          for="exampleInputPassword1"
+          class="form-label"
+          style="font-size: large"
+          >Password</label
+        >
+        <input
+          type="password"
+          name="password"
+          class="form-control"
+          id="exampleInputPassword1"
+          required
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="btn"
+        style="background-color: #ff385c; color: white"
+      >
+        Signup
+      </button>
+    </form>
+
+    <p class="col-8 offset-4 my-3" style="font-size: large">
+      Already have an account ?
+      <a href="/login"
+        ><button class="btn" style="background-color: #ff385c; color: white">
+          Login
+        </button></a
+      >
+    </p>
+  </section>
+</body>
