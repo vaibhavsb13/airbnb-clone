@@ -95,7 +95,3 @@ app.use((err, req, res, next) => {
   // res.status(statusCode).send(message);
   res.render("error", { statusCode, message, err });
 });
-
-app.listen(8080, () => {
-  console.log("server is running...");
-});
