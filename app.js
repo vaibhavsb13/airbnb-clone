@@ -82,7 +82,7 @@ app.use("/listings/:id/reviews", reviewRoute);
 app.use("/", userRoute);
 
 app.get("/", (req, res) => {
-  res.send("root");
+  res.render("homepage.ejs");
 });
 
 app.use((req, res, next) => {
